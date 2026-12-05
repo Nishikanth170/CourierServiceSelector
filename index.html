@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courier Service Type Selector — ACSE01</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --surface: #f8fafc;
+      --primary: #1e3a5f;
+      --primary-hover: #152b47;
+      --primary-soft: #eef2f7;
+      --text: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --danger-text: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 28px 16px 48px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    header .eyebrow {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 22px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 780px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px 26px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--body);
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      color: var(--text);
+      background: #ffffff;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 11px 14px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--primary);
+      transition: all 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #ffffff;
+      color: var(--primary);
+    }
+
+    .btn-secondary:hover {
+      background: var(--primary-soft);
+    }
+
+    .presets {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .presets span {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--body);
+    }
+
+    .chip:hover {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Output Area */
+    .placeholder {
+      text-align: center;
+      padding: 56px 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: 10px;
+    }
+
+    .error-box {
+      background: var(--danger-bg);
+      border: 1px solid var(--danger-border);
+      color: var(--danger-text);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .quote-highlight {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 18px 20px;
+    }
+
+    .quote-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 14px;
+    }
+
+    .quote-service {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .quote-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .quote-price {
+      text-align: right;
+    }
+
+    .quote-price .amount {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .quote-price .eta {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--body);
+      margin-top: 3px;
+    }
+
+    .breakdown {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      color: var(--body);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .compare-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .note-banner {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      background: var(--surface);
+      padding: 9px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    /* Rate Reference Table */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: #ffffff;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 600;
+    }
+
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      color: var(--body);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">Logistics &amp; Smart Transport • Problem 06</div>
+        <h1>Courier Service Type Selector</h1>
+      </div>
+      <span class="badge">Core Java HttpServer + OOP</span>
+    </header>
+
+    <div class="main-grid">
+      <!-- Input Card -->
+      <section class="card">
+        <h2>Parcel &amp; Service Details</h2>
+
+        <div class="field">
+          <label for="customer">Customer Name (Optional)</label>
+          <input type="text" id="customer" placeholder="e.g., Asha Rao" />
+        </div>
+
+        <div class="field">
+          <label for="weight">Parcel Weight (kg)</label>
+          <input type="text" id="weight" value="2" placeholder="Enter weight in kg (e.g., 2.5)" />
+        </div>
+
+        <div class="field">
+          <label for="zone">Destination Zone</label>
+          <select id="zone">
+            <option value="LOCAL">Local (Multiplier 1.0x)</option>
+            <option value="REGIONAL">Regional (Multiplier 1.5x)</option>
+            <option value="NATIONAL">National (Multiplier 2.0x)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="service">Courier Service Type</label>
+          <select id="service">
+            <option value="STANDARD">Standard (Max 50 kg • All Zones)</option>
+            <option value="EXPRESS">Express (Max 30 kg • All Zones)</option>
+            <option value="SAMEDAY">Same-Day (Max 10 kg • Local Only)</option>
+          </select>
+        </div>
+
+        <div class="btn-group">
+          <button type="button" class="btn-primary" onclick="fetchSingleQuote()">Get Service Quote</button>
+          <button type="button" class="btn-secondary" onclick="fetchComparison()">Compare All Services</button>
+        </div>
+
+        <div class="presets">
+          <span>Quick Demo Test Cases</span>
+          <div class="preset-row">
+            <button type="button" class="chip" onclick="runPreset('STANDARD', '2', 'LOCAL', 'Rahul')">Standard 2kg Local</button>
+            <button type="button" class="chip" onclick="runPreset('EXPRESS', '5', 'REGIONAL', 'Asha')">Express 5kg Regional</button>
+            <button type="button" class="chip" onclick="runPreset('SAMEDAY', '3', 'LOCAL', 'Kiran')">Same-Day 3kg Local</button>
+            <button type="button" class="chip" onclick="runPreset('SAMEDAY', '3', 'NATIONAL', 'Test')">Invalid: Same-Day National</button>
+            <button type="button" class="chip" onclick="runPreset('EXPRESS', '-2', 'LOCAL', 'Test')">Invalid: Negative Weight</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Result Card -->
+      <section class="card">
+        <h2>Quote &amp; Delivery Estimate</h2>
+        <div id="resultArea">
+          <div class="placeholder">
+            Enter parcel details and click <strong>Get Service Quote</strong> or <strong>Compare All Services</strong> to calculate charges via Java.
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Pricing Rules Reference -->
+    <section class="card">
+      <h2>Pricing Rules &amp; Service Tiers (Formula: (Base Fee + Weight &times; Rate/kg) &times; Zone Multiplier)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Service Tier</th>
+            <th>Base Fee</th>
+            <th>Rate / kg</th>
+            <th>Max Weight</th>
+            <th>Zone Availability</th>
+            <th>Estimated Delivery Window</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Standard</strong></td>
+            <td>₹30</td>
+            <td>₹40</td>
+            <td>50 kg</td>
+            <td>All Zones (Local, Regional, National)</td>
+            <td>Local: 2–3 days | Regional: 3–5 days | National: 5–7 days</td>
+          </tr>
+          <tr>
+            <td><strong>Express</strong></td>
+            <td>₹60</td>
+            <td>₹70</td>
+            <td>30 kg</td>
+            <td>All Zones (Local, Regional, National)</td>
+            <td>Local: 1 day | Regional: 1–2 days | National: 2–3 days</td>
+          </tr>
+          <tr>
+            <td><strong>Same-Day</strong></td>
+            <td>₹100</td>
+            <td>₹120</td>
+            <td>10 kg</td>
+            <td>Local Zone Only</td>
+            <td>Within 6 hours (Today)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    function getParams() {
+      return new URLSearchParams({
+        customer: document.getElementById('customer').value,
+        weight: document.getElementById('weight').value,
+        zone: document.getElementById('zone').value,
+        service: document.getElementById('service').value
+      });
+    }
+
+    function renderQuoteCard(q) {
+      return `
+        <div class="quote-highlight">
+          <div class="quote-top">
+            <div>
+              <div class="quote-service">${q.service} Courier</div>
+              <div class="quote-meta">Customer: ${q.customer} &bull; ${q.weightKg.toFixed(2)} kg &bull; ${q.zoneLabel}</div>
+            </div>
+            <div class="quote-price">
+              <div class="amount">₹${q.charge.toFixed(2)}</div>
+              <div class="eta">ETA: ${q.deliveryWindow}</div>
+            </div>
+          </div>
+          <div class="breakdown">
+            <span><strong>Formula:</strong> (₹${q.baseFee} + ${q.weightKg.toFixed(2)} kg &times; ₹${q.ratePerKg}) &times; ${q.multiplier}x</span>
+            <span><strong>Total:</strong> ₹${q.charge.toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+    }
+
+    async function fetchSingleQuote() {
+      const area = document.getElementById('resultArea');
+      try {
+        const res = await fetch('/api/quote?' + getParams().toString());
+        const data = await res.json();
+        if (!data.ok) {
+          area.innerHTML = `<div class="error-box"><strong>Validation Error:</strong> ${data.error}</div>`;
+          return;
+        }
+        area.innerHTML = renderQuoteCard(data.quote);
+      } catch (err) {
+        area.innerHTML = `<div class="error-box">Could not reach Java server. Make sure <code>java Main</code> is running.</div>`;
+      }
+    }
+
+    async function fetchComparison() {
+      const area = document.getElementById('resultArea');
+      try {
+        const res = await fetch('/api/compare?' + getParams().toString());
+        const data = await res.json();
+        if (!data.ok) {
+          area.innerHTML = `<div class="error-box"><strong>Validation Error:</strong> ${data.error}</div>`;
+          return;
+        }
+        let html = `<div class="compare-list">${data.quotes.map(renderQuoteCard).join('')}</div>`;
+        if (data.notes && data.notes.length > 0) {
+          html += `<div class="note-banner"><strong>Service Notes:</strong> ${data.notes.join(' ')}</div>`;
+        }
+        area.innerHTML = html;
+      } catch (err) {
+        area.innerHTML = `<div class="error-box">Could not reach Java server. Make sure <code>java Main</code> is running.</div>`;
+      }
+    }
+
+    function runPreset(service, weight, zone, customer) {
+      document.getElementById('service').value = service;
+      document.getElementById('weight').value = weight;
+      document.getElementById('zone').value = zone;
+      document.getElementById('customer').value = customer;
+      fetchSingleQuote();
+    }
+  </script>
+</body>
+</html>
